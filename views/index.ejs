@@ -1,0 +1,74 @@
+<html>
+<head>
+    <style>
+        table {
+            font-family: Arial, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        td, th {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+        tr:nth-child(even) {
+            background-color: #dddddd;
+        }
+    </style>
+</head>
+<body>
+    <h1>Library Management System</h1>
+    <!-- Display Books -->
+    <h2>Books</h2>
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Pages</th>
+            <th>Status</th>
+            <th>Issue</th>
+            <th>Return</th>
+            <th>Delete</th>
+        </tr>
+        <% books.forEach(book => { %>
+            <tr>
+                <td><%= book.title %></td>
+                <td><%= book.author %></td>
+                <td><%= book.pages %></td>
+                <td><%= book.status %></td>
+                <td>
+                    <form action="/update" method="post">
+                        <input type="hidden" name="id" value="<%= book.id %>">
+                        <input type="hidden" name="status" value="checked-out">
+                        <button type="submit">Issue</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="/update" method="post">
+                        <input type="hidden" name="id" value="<%= book.id %>">
+                        <input type="hidden" name="status" value="available">
+                        <button type="submit">Return</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="/delete" method="post">
+                        <input type="hidden" name="id" value="<%= book.id %>">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% }); %>
+    </table>
+    <!-- Add Book Form -->
+    <h2>Add a New Book</h2>
+    <form action="/add" method="post">
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" name="title" required><br>
+        <label for="author">Author:</label><br>
+        <input type="text" id="author" name="author" required><br>
+        <label for="pages">Pages:</label><br>
+        <input type="number" id="pages" name="pages" required><br><br>
+        <button type="submit">Add Book</button>
+    </form>
+</body>
+</html>
